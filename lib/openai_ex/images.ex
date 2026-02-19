@@ -14,7 +14,8 @@ defmodule OpenaiEx.Images do
   end
 
   def generate(openai = %OpenaiEx{}, image = %{}) do
-    openai |> Http.post("/images/generations", json: image)
+    ep = Map.get(openai, :_ep_path_mapping).("/images/generations")
+    openai |> Http.post(ep, json: image)
   end
 
   @doc """
@@ -27,8 +28,9 @@ defmodule OpenaiEx.Images do
   end
 
   def edit(openai = %OpenaiEx{}, image_edit = %{}) do
+    ep = Map.get(openai, :_ep_path_mapping).("/images/edits")
     multipart = image_edit |> Http.to_multi_part_form_data(Images.Edit.file_fields())
-    openai |> Http.post("/images/edits", multipart: multipart)
+    openai |> Http.post(ep, multipart: multipart)
   end
 
   @doc """
@@ -41,7 +43,8 @@ defmodule OpenaiEx.Images do
   end
 
   def create_variation(openai = %OpenaiEx{}, image_variation = %{}) do
+    ep = Map.get(openai, :_ep_path_mapping).("/images/variations")
     multipart = image_variation |> Http.to_multi_part_form_data(Images.Variation.file_fields())
-    openai |> Http.post("/images/variations", multipart: multipart)
+    openai |> Http.post(ep, multipart: multipart)
   end
 end

@@ -89,6 +89,9 @@ defmodule OpenaiEx do
         "/chat/completions" -> "/chat/completions?api-version=#{api_version}"
         "/completions" -> "/completions?api-version=#{api_version}"
         "/embeddings" -> "/embeddings?api-version=#{api_version}"
+        "/images/edits" -> "/images/edits?api-version=#{api_version}"
+        "/images/generations" -> "/images/generations?api-version=#{api_version}"
+        "/images/variations" -> "/images/variations?api-version=#{api_version}"
         _ -> ep
       end
     end
